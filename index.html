@@ -8,17 +8,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #111619;
+      background-color: #111412;
       color: #222;
       line-height: 1.5;
       overflow-x: hidden;
     }
 
-    /* --- 21+ HIGGINS BOAT GATE --- */
+    /* --- 21+ HISTORICAL HIGGINS BOAT GATE --- */
     #age-gate {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #1b262c 0%, #2d3b42 48%, #15262e 52%, #0c171d 100%);
+      background: radial-gradient(circle at center, #1e221d 0%, #0d0f0d 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -26,152 +26,121 @@
       padding: 16px;
       z-index: 9999;
       overflow: hidden;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.65s ease;
     }
     #age-gate.fade-out { opacity: 0; pointer-events: none; }
 
-    .ocean-waves {
-      position: absolute;
-      bottom: 0;
-      left: -10%;
-      width: 120%;
-      height: 46%;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(255,255,255,0.04) 0px,
-        rgba(255,255,255,0.04) 2px,
-        transparent 2px,
-        transparent 18px
-      );
-      animation: swell 3s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes swell {
-      from { transform: translateY(0px); }
-      to { transform: translateY(8px); }
-    }
-
+    /* Screen impact shake when ramp slams down */
     @keyframes impactShake {
-      0% { transform: translate(0, 0); }
-      20% { transform: translate(-8px, 10px); }
-      40% { transform: translate(8px, -6px); }
-      60% { transform: translate(-5px, 6px); }
-      80% { transform: translate(4px, -3px); }
-      100% { transform: translate(0, 0); }
+      0% { transform: translate(0, 0) scale(1); }
+      15% { transform: translate(-10px, 12px) scale(1.03); }
+      30% { transform: translate(10px, -8px) scale(1.02); }
+      45% { transform: translate(-7px, 7px) scale(1.01); }
+      60% { transform: translate(6px, -4px) scale(1.01); }
+      80% { transform: translate(-3px, 2px) scale(1); }
+      100% { transform: translate(0, 0) scale(1); }
     }
-    .shake { animation: impactShake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+    .shake { animation: impactShake 0.55s cubic-bezier(.36,.07,.19,.97) both; }
 
-    .boat-stage {
+    /* Historical Photo Frame + 3D Ramp Stage */
+    .photo-stage {
       position: relative;
       width: 100%;
-      max-width: 540px;
-      height: 310px;
-      perspective: 900px;
-      margin-bottom: 18px;
+      max-width: 680px;
+      aspect-ratio: 4 / 3;
+      max-height: 58vh;
+      border: 4px solid #3c4237;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.85);
+      background-color: #1a1c19;
+      perspective: 1100px;
+      margin-bottom: 16px;
       z-index: 2;
     }
 
-    .hull-body {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      height: 235px;
-      background: linear-gradient(180deg, #4b5343 0%, #363d30 100%);
-      border: 4px solid #262b22;
-      border-radius: 6px 6px 14px 14px;
-      box-shadow: 0 22px 45px rgba(0,0,0,0.75);
-      display: flex;
-      justify-content: space-between;
-      padding: 12px;
-    }
-    .gunwale {
-      width: 14%;
+    /* Historical photo with slow ocean bobbing & dramatic charge zoom */
+    .hist-photo {
+      width: 100%;
       height: 100%;
-      background: repeating-linear-gradient(
-        0deg,
-        #3e4637,
-        #3e4637 14px,
-        #2e3429 14px,
-        #2e3429 16px
-      );
-      border: 2px solid #23281f;
-      position: relative;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) sepia(0.14);
+      transform-origin: center 55%;
+      animation: boatBob 4s ease-in-out infinite alternate;
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease;
     }
-    .gunwale::before {
-      content: "";
-      position: absolute;
-      top: -16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 18px;
-      background: #2b3027;
-      border: 3px solid #1a1d17;
-      border-radius: 50%;
+    @keyframes boatBob {
+      0% { transform: scale(1.03) translateY(0px) rotate(-0.4deg); }
+      100% { transform: scale(1.05) translateY(-5px) rotate(0.4deg); }
+    }
+    .hist-photo.charging {
+      animation: none;
+      transform: scale(1.24) translateY(14px);
+      filter: contrast(1.18) sepia(0.08);
     }
 
-    .troop-bay {
-      flex: 1;
-      margin: 0 6px;
-      background: radial-gradient(circle at center, #2d3328 0%, #171a14 100%);
-      border: 3px inset #1d2119;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a8b59e;
-      font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 1.1rem;
-      text-transform: uppercase;
+    /* Subtle vintage film grain & vignette */
+    .film-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 52%, rgba(0,0,0,0.62) 100%);
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .higgins-ramp {
+    /* 3D Hinged Steel Ramp Overlay Covering the Bow Opening */
+    .steel-ramp-overlay {
       position: absolute;
-      bottom: 36px;
-      left: 50%;
-      width: 64%;
-      height: 215px;
-      margin-left: -32%;
+      bottom: 4%;
+      left: 17%;
+      width: 66%;
+      height: 76%;
       transform-origin: bottom center;
       transform: rotateX(0deg);
-      transition: transform 0.55s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+      transition: transform 0.52s cubic-bezier(0.6, 0.04, 0.98, 0.335), opacity 0.25s ease 0.48s;
       background:
         repeating-linear-gradient(
           0deg,
-          rgba(0,0,0,0.18) 0px,
-          rgba(0,0,0,0.18) 3px,
+          rgba(0,0,0,0.22) 0px,
+          rgba(0,0,0,0.22) 3px,
           transparent 3px,
-          transparent 26px
+          transparent 24px
         ),
-        linear-gradient(180deg, #58614e 0%, #41483a 60%, #2f352a 100%);
-      border: 5px solid #272c23;
-      box-shadow: inset 0 0 25px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.6);
+        linear-gradient(180deg, #4b5244 0%, #373d32 55%, #272c23 100%);
+      border: 5px solid #22261e;
+      border-radius: 3px;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.75), 0 -4px 24px rgba(0,0,0,0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
+      z-index: 4;
+      backface-visibility: visible;
     }
-    .higgins-ramp.dropped { transform: rotateX(-84deg); }
+    .steel-ramp-overlay.dropped {
+      transform: rotateX(-88deg);
+      opacity: 0;
+      pointer-events: none;
+    }
 
     .ramp-rivets {
       position: absolute;
-      inset: 6px;
-      border: 2px dashed rgba(25, 29, 22, 0.65);
+      inset: 7px;
+      border: 2px dashed rgba(20, 23, 18, 0.7);
       pointer-events: none;
     }
 
     .ramp-stencil {
       font-family: "Impact", "Arial Black", sans-serif;
-      font-size: clamp(1.6rem, 4.5vw, 2.35rem);
-      letter-spacing: 4px;
-      line-height: 1.15;
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      letter-spacing: 5px;
+      line-height: 1.12;
       text-align: center;
-      color: rgba(236, 234, 222, 0.82);
+      color: rgba(238, 235, 222, 0.85);
       text-transform: uppercase;
-      text-shadow: 1px 1px 0px rgba(0,0,0,0.6);
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.65);
       -webkit-mask-image: repeating-linear-gradient(
         -45deg,
         #000 0px,
@@ -191,11 +160,12 @@
     .ramp-subcode {
       margin-top: 10px;
       font-family: monospace;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      color: rgba(220, 218, 205, 0.55);
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      color: rgba(220, 218, 205, 0.58);
     }
 
+    /* Fullscreen Canvas for Water Splash, Smoke & Bullet Tracers */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -205,27 +175,28 @@
       z-index: 10000;
     }
 
+    /* Age Gate Control Bar */
     .gate-controls {
       position: relative;
-      z-index: 3;
-      max-width: 540px;
+      z-index: 5;
+      max-width: 680px;
       width: 100%;
-      background: rgba(24, 28, 22, 0.92);
+      background: rgba(24, 28, 22, 0.94);
       border: 2px solid #495241;
       border-radius: 8px;
-      padding: 20px 22px;
+      padding: 18px 22px;
       text-align: center;
       color: #f0f0ec;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
     }
-    .gate-controls h2 { font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
-    .gate-controls p { font-size: 0.93rem; color: #c5c8be; margin-bottom: 16px; }
+    .gate-controls h2 { font-size: 1.22rem; margin-bottom: 5px; color: #fff; }
+    .gate-controls p { font-size: 0.92rem; color: #c5c8be; margin-bottom: 14px; }
     .gate-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-enter {
       background-color: #4f6642;
       color: #fff;
       border: 1px solid #759463;
-      padding: 13px 24px;
+      padding: 12px 26px;
       font-size: 1rem;
       font-weight: 700;
       border-radius: 6px;
@@ -238,7 +209,7 @@
       background-color: #2c3029;
       color: #bbb;
       border: 1px solid #484c45;
-      padding: 13px 20px;
+      padding: 12px 20px;
       font-size: 1rem;
       font-weight: 600;
       border-radius: 6px;
@@ -471,16 +442,15 @@
 
   <canvas id="fx-canvas"></canvas>
 
-  <!-- 21+ HIGGINS BOAT COVER PAGE -->
+  <!-- 21+ HISTORICAL HIGGINS BOAT COVER PAGE -->
   <div id="age-gate">
-    <div class="ocean-waves"></div>
-    <div class="boat-stage" id="boat-stage">
-      <div class="hull-body">
-        <div class="gunwale"></div>
-        <div class="troop-bay">HIT THE BEACH</div>
-        <div class="gunwale"></div>
-      </div>
-      <div class="higgins-ramp" id="higgins-ramp">
+    <div class="photo-stage" id="photo-stage">
+      <!-- Historical LCVP Photo -->
+      <img src="higgins.jpg" alt="WWII Higgins Boat Landing" class="hist-photo" id="hist-photo">
+      <div class="film-vignette"></div>
+
+      <!-- Hinged Steel Ramp with Weathered Stencil Covering Bow -->
+      <div class="steel-ramp-overlay" id="steel-ramp">
         <div class="ramp-rivets"></div>
         <div class="ramp-stencil">LAYNE<br>MILITARIA</div>
         <div class="ramp-subcode">LCVP-36 // PA-34</div>
@@ -611,23 +581,23 @@
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
-      const slamTime = now + 0.45;
+      const slamTime = now + 0.44;
 
-      // 1. Heavy metallic ramp slam
+      // 1. Heavy steel ramp slam into beach surf
       const osc = ctx.createOscillator();
       const slamGain = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(130, slamTime);
-      osc.frequency.exponentialRampToValueAtTime(28, slamTime + 0.45);
+      osc.frequency.setValueAtTime(140, slamTime);
+      osc.frequency.exponentialRampToValueAtTime(26, slamTime + 0.48);
       slamGain.gain.setValueAtTime(0.001, now);
-      slamGain.gain.setValueAtTime(0.9, slamTime);
-      slamGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 0.55);
+      slamGain.gain.setValueAtTime(0.95, slamTime);
+      slamGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 0.58);
       osc.connect(slamGain).connect(ctx.destination);
       osc.start(slamTime);
-      osc.stop(slamTime + 0.6);
+      osc.stop(slamTime + 0.62);
 
-      // 2. Water splash burst
-      const bufferSize = ctx.sampleRate * 1.4;
+      // 2. Surf & sand splash burst
+      const bufferSize = ctx.sampleRate * 1.5;
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -638,28 +608,28 @@
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(650, slamTime);
-      filter.frequency.exponentialRampToValueAtTime(180, slamTime + 1.1);
-      filter.Q.value = 0.8;
+      filter.frequency.setValueAtTime(700, slamTime);
+      filter.frequency.exponentialRampToValueAtTime(170, slamTime + 1.2);
+      filter.Q.value = 0.75;
 
       const splashGain = ctx.createGain();
       splashGain.gain.setValueAtTime(0.001, now);
-      splashGain.gain.setValueAtTime(0.65, slamTime);
-      splashGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 1.2);
+      splashGain.gain.setValueAtTime(0.7, slamTime);
+      splashGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 1.35);
       whiteNoise.connect(filter).connect(splashGain).connect(ctx.destination);
       whiteNoise.start(slamTime);
-      whiteNoise.stop(slamTime + 1.3);
+      whiteNoise.stop(slamTime + 1.4);
 
-      // 3. Bullet whizzes
-      [0.12, 0.35, 0.62, 0.88, 1.15].forEach((offset, idx) => {
+      // 3. Bullet whizzes & cracks
+      [0.10, 0.32, 0.56, 0.78, 1.02, 1.28].forEach((offset, idx) => {
         const t = now + offset;
         const bOsc = ctx.createOscillator();
         const bGain = ctx.createGain();
         bOsc.type = 'sine';
-        bOsc.frequency.setValueAtTime(2400 + (idx * 350), t);
-        bOsc.frequency.exponentialRampToValueAtTime(320, t + 0.16);
+        bOsc.frequency.setValueAtTime(2500 + (idx * 340), t);
+        bOsc.frequency.exponentialRampToValueAtTime(300, t + 0.16);
         bGain.gain.setValueAtTime(0.001, t);
-        bGain.gain.linearRampToValueAtTime(0.22, t + 0.03);
+        bGain.gain.linearRampToValueAtTime(0.24, t + 0.03);
         bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
         bOsc.connect(bGain).connect(ctx.destination);
         bOsc.start(t);
@@ -675,23 +645,23 @@
       const droplets = [];
       const tracers = [];
       const cx = canvas.width / 2;
-      const cy = canvas.height * 0.55;
+      const cy = canvas.height * 0.54;
 
       setTimeout(() => {
-        document.getElementById('boat-stage').classList.add('shake');
-        for (let i = 0; i < 110; i++) {
+        document.getElementById('photo-stage').classList.add('shake');
+        for (let i = 0; i < 130; i++) {
           const angle = -Math.PI + Math.random() * Math.PI;
-          const speed = 5 + Math.random() * 14;
+          const speed = 5 + Math.random() * 16;
           droplets.push({
-            x: cx + (Math.random() - 0.5) * 260,
-            y: cy + 30,
+            x: cx + (Math.random() - 0.5) * 320,
+            y: cy + 35,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 3,
-            size: 2 + Math.random() * 5,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 2 + Math.random() * 5.5,
             alpha: 0.95
           });
         }
-      }, 450);
+      }, 440);
 
       let tracerCount = 0;
       const tracerInterval = setInterval(() => {
@@ -699,28 +669,28 @@
         const fromLeft = Math.random() > 0.5;
         tracers.push({
           x: fromLeft ? -40 : canvas.width + 40,
-          y: Math.random() * (canvas.height * 0.7),
-          vx: fromLeft ? (38 + Math.random() * 20) : -(38 + Math.random() * 20),
-          vy: (Math.random() - 0.5) * 8,
+          y: Math.random() * (canvas.height * 0.72),
+          vx: fromLeft ? (40 + Math.random() * 22) : -(40 + Math.random() * 22),
+          vy: (Math.random() - 0.5) * 9,
           life: 1.0
         });
-        if (tracerCount >= 9) clearInterval(tracerInterval);
-      }, 130);
+        if (tracerCount >= 10) clearInterval(tracerInterval);
+      }, 125);
 
       let frameId;
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (let i = droplets.length - 1; i >= 0; i--) {
           const d = droplets[i];
-          d.x += d.vx; d.y += d.vy; d.vy += 0.45; d.alpha -= 0.016;
+          d.x += d.vx; d.y += d.vy; d.vy += 0.45; d.alpha -= 0.015;
           if (d.alpha <= 0) { droplets.splice(i, 1); continue; }
-          ctx.fillStyle = `rgba(215, 238, 247, ${d.alpha})`;
+          ctx.fillStyle = `rgba(220, 240, 248, ${d.alpha})`;
           ctx.beginPath(); ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2); ctx.fill();
         }
         for (let i = tracers.length - 1; i >= 0; i--) {
           const tr = tracers[i];
           const prevX = tr.x; const prevY = tr.y;
-          tr.x += tr.vx * 2.2; tr.y += tr.vy * 2.2; tr.life -= 0.06;
+          tr.x += tr.vx * 2.3; tr.y += tr.vy * 2.3; tr.life -= 0.055;
           if (tr.life <= 0) { tracers.splice(i, 1); continue; }
           ctx.strokeStyle = `rgba(255, 225, 130, ${tr.life})`;
           ctx.lineWidth = 3;
@@ -729,21 +699,26 @@
         frameId = requestAnimationFrame(animate);
       }
       animate();
-      setTimeout(() => { cancelAnimationFrame(frameId); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 2100);
+      setTimeout(() => { cancelAnimationFrame(frameId); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 2300);
     }
 
     function launchLanding() {
       sessionStorage.setItem('ageVerified21', 'true');
       document.getElementById('gate-controls').style.opacity = '0.4';
       document.getElementById('gate-controls').style.pointerEvents = 'none';
-      document.getElementById('higgins-ramp').classList.add('dropped');
+
+      // 1. Slam open the steel ramp + zoom into the troops charging out
+      document.getElementById('steel-ramp').classList.add('dropped');
+      document.getElementById('hist-photo').classList.add('charging');
       playBattleSounds();
       runVisualEffects();
+
+      // 2. Fade into Page 2 ("We Buy Militaria") after troops charge forward
       setTimeout(() => {
         document.getElementById('age-gate').classList.add('fade-out');
         document.getElementById('main-site').style.display = 'block';
-        setTimeout(() => { document.getElementById('age-gate').style.display = 'none'; }, 600);
-      }, 1550);
+        setTimeout(() => { document.getElementById('age-gate').style.display = 'none'; }, 650);
+      }, 1850);
     }
   </script>
 
