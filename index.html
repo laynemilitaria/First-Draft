@@ -3,724 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Layne Militaria</title>
+  <title>Layne Militaria — Coming Soon</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #111412;
-      color: #222;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* --- 21+ HISTORICAL HIGGINS BOAT GATE --- */
-    #age-gate {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #1e221d 0%, #0d0f0d 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-      overflow: hidden;
-      transition: opacity 0.65s ease;
-    }
-    #age-gate.fade-out { opacity: 0; pointer-events: none; }
-
-    /* Screen impact shake when ramp slams down */
-    @keyframes impactShake {
-      0% { transform: translate(0, 0) scale(1); }
-      15% { transform: translate(-10px, 12px) scale(1.03); }
-      30% { transform: translate(10px, -8px) scale(1.02); }
-      45% { transform: translate(-7px, 7px) scale(1.01); }
-      60% { transform: translate(6px, -4px) scale(1.01); }
-      80% { transform: translate(-3px, 2px) scale(1); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-    .shake { animation: impactShake 0.55s cubic-bezier(.36,.07,.19,.97) both; }
-
-    /* Historical Photo Frame + 3D Ramp Stage */
-    .photo-stage {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      aspect-ratio: 4 / 3;
-      max-height: 58vh;
-      border: 4px solid #3c4237;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 20px 55px rgba(0,0,0,0.85);
-      background-color: #1a1c19;
-      perspective: 1100px;
-      margin-bottom: 16px;
-      z-index: 2;
-    }
-
-    /* Historical photo with slow ocean bobbing & dramatic charge zoom */
-    .hist-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: contrast(1.08) sepia(0.14);
-      transform-origin: center 55%;
-      animation: boatBob 4s ease-in-out infinite alternate;
-      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease;
-    }
-    @keyframes boatBob {
-      0% { transform: scale(1.03) translateY(0px) rotate(-0.4deg); }
-      100% { transform: scale(1.05) translateY(-5px) rotate(0.4deg); }
-    }
-    .hist-photo.charging {
-      animation: none;
-      transform: scale(1.24) translateY(14px);
-      filter: contrast(1.18) sepia(0.08);
-    }
-
-    /* Subtle vintage film grain & vignette */
-    .film-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, transparent 52%, rgba(0,0,0,0.62) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* 3D Hinged Steel Ramp Overlay Covering the Bow Opening */
-    .steel-ramp-overlay {
-      position: absolute;
-      bottom: 4%;
-      left: 17%;
-      width: 66%;
-      height: 76%;
-      transform-origin: bottom center;
-      transform: rotateX(0deg);
-      transition: transform 0.52s cubic-bezier(0.6, 0.04, 0.98, 0.335), opacity 0.25s ease 0.48s;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0,0,0,0.22) 0px,
-          rgba(0,0,0,0.22) 3px,
-          transparent 3px,
-          transparent 24px
-        ),
-        linear-gradient(180deg, #4b5244 0%, #373d32 55%, #272c23 100%);
-      border: 5px solid #22261e;
-      border-radius: 3px;
-      box-shadow: inset 0 0 30px rgba(0,0,0,0.75), 0 -4px 24px rgba(0,0,0,0.85);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 4;
-      backface-visibility: visible;
-    }
-    .steel-ramp-overlay.dropped {
-      transform: rotateX(-88deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .ramp-rivets {
-      position: absolute;
-      inset: 7px;
-      border: 2px dashed rgba(20, 23, 18, 0.7);
-      pointer-events: none;
-    }
-
-    .ramp-stencil {
-      font-family: "Impact", "Arial Black", sans-serif;
-      font-size: clamp(1.7rem, 5vw, 2.7rem);
-      letter-spacing: 5px;
-      line-height: 1.12;
-      text-align: center;
-      color: rgba(238, 235, 222, 0.85);
-      text-transform: uppercase;
-      text-shadow: 2px 2px 0px rgba(0,0,0,0.65);
-      -webkit-mask-image: repeating-linear-gradient(
-        -45deg,
-        #000 0px,
-        #000 6px,
-        rgba(0,0,0,0.72) 7px,
-        #000 9px
-      );
-      mask-image: repeating-linear-gradient(
-        -45deg,
-        #000 0px,
-        #000 6px,
-        rgba(0,0,0,0.72) 7px,
-        #000 9px
-      );
-      user-select: none;
-    }
-    .ramp-subcode {
-      margin-top: 10px;
-      font-family: monospace;
-      font-size: 0.82rem;
-      letter-spacing: 2.5px;
-      color: rgba(220, 218, 205, 0.58);
-    }
-
-    /* Fullscreen Canvas for Water Splash, Smoke & Bullet Tracers */
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10000;
-    }
-
-    /* Age Gate Control Bar */
-    .gate-controls {
-      position: relative;
-      z-index: 5;
-      max-width: 680px;
-      width: 100%;
-      background: rgba(24, 28, 22, 0.94);
-      border: 2px solid #495241;
-      border-radius: 8px;
-      padding: 18px 22px;
-      text-align: center;
+      background: radial-gradient(circle at center, #20241e 0%, #0f120e 100%);
       color: #f0f0ec;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
-    .gate-controls h2 { font-size: 1.22rem; margin-bottom: 5px; color: #fff; }
-    .gate-controls p { font-size: 0.92rem; color: #c5c8be; margin-bottom: 14px; }
-    .gate-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-enter {
-      background-color: #4f6642;
-      color: #fff;
-      border: 1px solid #759463;
-      padding: 12px 26px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-    .btn-enter:hover { background-color: #607c50; }
-    .btn-enter:active { transform: scale(0.98); }
-    .btn-exit {
-      background-color: #2c3029;
-      color: #bbb;
-      border: 1px solid #484c45;
-      padding: 12px 20px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 6px;
-      text-decoration: none;
-    }
-    .btn-exit:hover { background-color: #3a3f36; color: #fff; }
-
-    /* --- MAIN SITE WRAPPER --- */
-    #main-site {
-      display: none;
-      background-color: #f4f4f2;
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
+      line-height: 1.55;
     }
-
-    .top-nav {
-      max-width: 1000px;
-      margin: 0 auto 24px auto;
-      background: #232621;
+    .card {
+      max-width: 760px;
+      width: 100%;
+      background: #1b1f19;
+      border: 2px solid #3c4436;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      text-align: center;
     }
-    .brand-title {
-      color: #f0f0ec;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: 1.5px;
-      padding: 14px 20px;
-      text-transform: uppercase;
+    .banner-wrap {
+      width: 100%;
+      background: #141713;
+      border-bottom: 2px solid #3c4436;
     }
-    .nav-tabs { display: flex; flex: 1; min-width: 280px; }
-    .nav-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      color: #c5c8be;
-      padding: 16px 14px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      border-bottom: 3px solid transparent;
+    .banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .nav-btn:hover { background-color: #2e332b; color: #fff; }
-    .nav-btn.active {
-      background-color: #333d2d;
-      color: #fff;
-      border-bottom: 3px solid #82a86d;
+    .content {
+      padding: 34px 28px 36px 28px;
     }
-
-    .container { max-width: 1000px; margin: 0 auto; }
-
-    /* --- PAGE 2: WE BUY MILITARIA --- */
-    .buy-banner {
-      background: #fff;
-      border-radius: 10px;
-      padding: 30px 26px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-      margin-bottom: 24px;
-      border-top: 5px solid #2f3b28;
-    }
-    .cash-badge {
+    .status-badge {
       display: inline-block;
       background-color: #b82921;
       color: #fff;
       font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-    .buy-banner h1 { font-size: 1.9rem; color: #1b1e19; margin-bottom: 12px; }
-    .buy-banner p { font-size: 1.05rem; color: #333; margin-bottom: 18px; }
-    .buy-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      list-style: none;
-      margin-bottom: 24px;
-    }
-    .buy-list li {
-      background: #f0f2ed;
-      border-left: 4px solid #4a5d3f;
-      padding: 10px 14px;
-      font-weight: 700;
-      color: #1f241c;
-      border-radius: 4px;
-    }
-    .buy-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      background-color: #2f3b28;
-      color: #fff;
-      text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 1rem;
-      border: none;
-      cursor: pointer;
-      display: inline-block;
-      transition: background 0.2s;
-    }
-    .btn-primary:hover { background-color: #435439; }
-    .btn-secondary {
-      background-color: #e4e7df;
-      color: #1f241c;
-      text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 1rem;
-      border: 1px solid #c5cbbd;
-      cursor: pointer;
-      display: inline-block;
-      transition: background 0.2s;
-    }
-    .btn-secondary:hover { background-color: #d6dbd0; }
-
-    .photo-showcase {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 10px;
-    }
-    .showcase-card {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      text-align: center;
-    }
-    .showcase-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      background-color: #e2e4df;
-      display: block;
-    }
-    .showcase-card span {
-      display: block;
-      padding: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #2c3029;
-    }
-
-    /* --- PAGE 3: ITEMS FOR SALE (With Crate Banner) --- */
-    .crate-header {
-      background: #232621;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    .crate-header img { width: 100%; height: auto; display: block; }
-    .crate-header p { color: #e4e6df; padding: 14px 18px; font-size: 1rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      background-color: #eaeaea;
-    }
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
-    .card-price { font-size: 1.15rem; font-weight: 700; color: #2f4f2f; margin-bottom: 10px; }
-    .card-desc { font-size: 0.95rem; color: #444; margin-bottom: 18px; flex-grow: 1; }
-    .btn {
-      display: block;
-      text-align: center;
-      background-color: #2f3b28;
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .btn:hover { background-color: #435439; }
-    .badge-sold {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #b82921;
-      color: #fff;
-      font-weight: 700;
       font-size: 0.85rem;
-      padding: 5px 10px;
+      letter-spacing: 2px;
+      padding: 6px 14px;
       border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
-    .btn.sold { background-color: #ccc; color: #666; pointer-events: none; }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding-bottom: 20px;
-      color: #555;
-      font-size: 0.9rem;
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .buying-line {
+      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+      font-weight: 700;
+      color: #b9cfa8;
+      background: #252b22;
+      border: 1px solid #3d4737;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px auto 24px auto;
+      max-width: 640px;
+    }
+    .contact-text {
+      color: #c8ccc2;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .btn-email {
+      display: inline-block;
+      background-color: #4f6642;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 28px;
+      border-radius: 6px;
+      border: 1px solid #759463;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-email:hover {
+      background-color: #607c50;
+    }
+    .btn-email:active {
+      transform: scale(0.98);
+    }
+    .email-address {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #aeb4a6;
+    }
+    .email-address a {
+      color: #e4e8de;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="fx-canvas"></canvas>
-
-  <!-- 21+ HISTORICAL HIGGINS BOAT COVER PAGE -->
-  <div id="age-gate">
-    <div class="photo-stage" id="photo-stage">
-      <!-- Historical LCVP Photo -->
-      <img src="higgins.jpg" alt="WWII Higgins Boat Landing" class="hist-photo" id="hist-photo">
-      <div class="film-vignette"></div>
-
-      <!-- Hinged Steel Ramp with Weathered Stencil Covering Bow -->
-      <div class="steel-ramp-overlay" id="steel-ramp">
-        <div class="ramp-rivets"></div>
-        <div class="ramp-stencil">LAYNE<br>MILITARIA</div>
-        <div class="ramp-subcode">LCVP-36 // PA-34</div>
-      </div>
+  <main class="card">
+    <div class="banner-wrap">
+      <img src="banner.jpg" alt="Layne Militaria">
     </div>
-
-    <div class="gate-controls" id="gate-controls">
-      <h2>Age Verification Required (21+)</h2>
-      <p>You must be at least 21 years of age to enter this website and inquire about historical militaria.</p>
-      <div class="gate-buttons">
-        <button class="btn-enter" onclick="launchLanding()">I am 21 or Older — Enter</button>
-        <a class="btn-exit" href="https://www.google.com">Exit</a>
+    <div class="content">
+      <div class="status-badge">Coming Soon</div>
+      <h1>Our New Website Is Under Construction</h1>
+      <div class="buying-line">
+        Buying Collections, War Souvenirs, Firearms, Bayonets, Etc.
       </div>
+      <p class="contact-text">
+        Top cash paid for single pieces or entire estates. Reach out directly anytime:
+      </p>
+      <a class="btn-email" href="mailto:LayneMilitaria@gmail.com?subject=Layne%20Militaria%20Inquiry">
+        Email LayneMilitaria@gmail.com
+      </a>
+      <p class="email-address">
+        Direct Email: <a href="mailto:LayneMilitaria@gmail.com">LayneMilitaria@gmail.com</a>
+      </p>
     </div>
-  </div>
-
-  <!-- MAIN WEBSITE -->
-  <div id="main-site">
-    <div class="top-nav">
-      <div class="brand-title">Layne Militaria</div>
-      <div class="nav-tabs">
-        <button id="tab-buy" class="nav-btn active" onclick="showTab('buy')">We Buy Militaria (Cash Paid)</button>
-        <button id="tab-shop" class="nav-btn" onclick="showTab('shop')">Items For Sale</button>
-      </div>
-    </div>
-
-    <!-- PAGE 2: WE BUY MILITARIA -->
-    <div id="section-buy" class="container">
-      <div class="buy-banner">
-        <span class="cash-badge">Cash Paid</span>
-        <h1>Buying Military Collections &amp; War Souvenirs</h1>
-        <p>Looking to buy single pieces or entire estates from WWI, WWII, Korea, and Vietnam. Fair, discreet offers with immediate cash payment.</p>
-        <ul class="buy-list">
-          <li>Military Collections</li>
-          <li>War Souvenirs</li>
-          <li>Bayonets &amp; Knives</li>
-          <li>Military Daggers</li>
-          <li>WWI &amp; WWII Helmets</li>
-          <li>Firearms</li>
-        </ul>
-        <div class="buy-actions">
-          <a class="btn-primary" href="mailto:Laynemilitaria@gmail.com?subject=Militaria%20Collection%20For%20Sale&body=Hi%20Layne%2C%20I%20have%20some%20militaria%20items%20I'd%20like%20to%20sell%3A%20">Email What You Have For Sale</a>
-          <button class="btn-secondary" onclick="showTab('shop')">View Items For Sale &rarr;</button>
-        </div>
-      </div>
-
-      <div class="photo-showcase">
-        <div class="showcase-card">
-          <img src="buy1.jpg" alt="Military Daggers and Bayonets">
-          <span>Military Daggers &amp; Bayonets</span>
-        </div>
-        <div class="showcase-card">
-          <img src="buy2.jpg" alt="German WWI and WWII Helmets">
-          <span>German WWI &amp; WWII Helmets</span>
-        </div>
-        <div class="showcase-card">
-          <img src="buy3.jpg" alt="Japanese WWII Flags">
-          <span>Japanese WWII Flags &amp; Bring-Backs</span>
-        </div>
-        <div class="showcase-card">
-          <img src="buy4.jpg" alt="War Souvenirs and Firearms">
-          <span>War Souvenirs &amp; Firearms</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGE 3: ITEMS FOR SALE (With Wooden Crate Banner) -->
-    <div id="section-shop" class="container" style="display: none;">
-      <div class="crate-header">
-        <img src="banner.jpg" alt="Layne Militaria">
-        <p>Click "Email to Inquire" on any item with your ZIP code for a quick shipping quote.</p>
-      </div>
-
-      <main class="grid">
-        <div class="card">
-          <img src="item1.jpg" alt="Item 1">
-          <div class="card-body">
-            <div class="card-title">Item 1 Name</div>
-            <div class="card-price">$45 + Shipping</div>
-            <p class="card-desc">Add item condition, measurements, and details here.</p>
-            <a class="btn" href="mailto:Laynemilitaria@gmail.com?subject=Inquiry%3A%20Item%201%20Name&body=Hi%2C%20I'm%20interested%20in%20Item%201%20Name.%20My%20ZIP%20code%20for%20a%20shipping%20quote%20is%3A%20">Email to Inquire</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <img src="item2.jpg" alt="Item 2">
-          <div class="card-body">
-            <div class="card-title">Item 2 Name</div>
-            <div class="card-price">$35 + Shipping</div>
-            <p class="card-desc">Add item condition, measurements, and details here.</p>
-            <a class="btn" href="mailto:Laynemilitaria@gmail.com?subject=Inquiry%3A%20Item%202%20Name&body=Hi%2C%20I'm%20interested%20in%20Item%202%20Name.%20My%20ZIP%20code%20for%20a%20shipping%20quote%20is%3A%20">Email to Inquire</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <span class="badge-sold">SOLD</span>
-          <img src="item3.jpg" alt="Item 3">
-          <div class="card-body">
-            <div class="card-title">Item 3 Name</div>
-            <div class="card-price">$60</div>
-            <p class="card-desc">Sold item description.</p>
-            <a class="btn sold" href="#">Sold</a>
-          </div>
-        </div>
-      </main>
-    </div>
-
-    <footer>
-      <p>Buying &amp; Selling Historical Militaria &bull; Email: <strong>Laynemilitaria@gmail.com</strong></p>
-    </footer>
-  </div>
-
-  <script>
-    if (sessionStorage.getItem('ageVerified21') === 'true') {
-      document.getElementById('age-gate').style.display = 'none';
-      document.getElementById('main-site').style.display = 'block';
-    }
-
-    function showTab(tab) {
-      document.getElementById('section-buy').style.display = (tab === 'buy') ? 'block' : 'none';
-      document.getElementById('section-shop').style.display = (tab === 'shop') ? 'block' : 'none';
-      document.getElementById('tab-buy').classList.toggle('active', tab === 'buy');
-      document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
-    }
-
-    function playBattleSounds() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-      const slamTime = now + 0.44;
-
-      // 1. Heavy steel ramp slam into beach surf
-      const osc = ctx.createOscillator();
-      const slamGain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(140, slamTime);
-      osc.frequency.exponentialRampToValueAtTime(26, slamTime + 0.48);
-      slamGain.gain.setValueAtTime(0.001, now);
-      slamGain.gain.setValueAtTime(0.95, slamTime);
-      slamGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 0.58);
-      osc.connect(slamGain).connect(ctx.destination);
-      osc.start(slamTime);
-      osc.stop(slamTime + 0.62);
-
-      // 2. Surf & sand splash burst
-      const bufferSize = ctx.sampleRate * 1.5;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        output[i] = Math.random() * 2 - 1;
-      }
-      const whiteNoise = ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(700, slamTime);
-      filter.frequency.exponentialRampToValueAtTime(170, slamTime + 1.2);
-      filter.Q.value = 0.75;
-
-      const splashGain = ctx.createGain();
-      splashGain.gain.setValueAtTime(0.001, now);
-      splashGain.gain.setValueAtTime(0.7, slamTime);
-      splashGain.gain.exponentialRampToValueAtTime(0.001, slamTime + 1.35);
-      whiteNoise.connect(filter).connect(splashGain).connect(ctx.destination);
-      whiteNoise.start(slamTime);
-      whiteNoise.stop(slamTime + 1.4);
-
-      // 3. Bullet whizzes & cracks
-      [0.10, 0.32, 0.56, 0.78, 1.02, 1.28].forEach((offset, idx) => {
-        const t = now + offset;
-        const bOsc = ctx.createOscillator();
-        const bGain = ctx.createGain();
-        bOsc.type = 'sine';
-        bOsc.frequency.setValueAtTime(2500 + (idx * 340), t);
-        bOsc.frequency.exponentialRampToValueAtTime(300, t + 0.16);
-        bGain.gain.setValueAtTime(0.001, t);
-        bGain.gain.linearRampToValueAtTime(0.24, t + 0.03);
-        bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-        bOsc.connect(bGain).connect(ctx.destination);
-        bOsc.start(t);
-        bOsc.stop(t + 0.18);
-      });
-    }
-
-    function runVisualEffects() {
-      const canvas = document.getElementById('fx-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const droplets = [];
-      const tracers = [];
-      const cx = canvas.width / 2;
-      const cy = canvas.height * 0.54;
-
-      setTimeout(() => {
-        document.getElementById('photo-stage').classList.add('shake');
-        for (let i = 0; i < 130; i++) {
-          const angle = -Math.PI + Math.random() * Math.PI;
-          const speed = 5 + Math.random() * 16;
-          droplets.push({
-            x: cx + (Math.random() - 0.5) * 320,
-            y: cy + 35,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 3.5,
-            size: 2 + Math.random() * 5.5,
-            alpha: 0.95
-          });
-        }
-      }, 440);
-
-      let tracerCount = 0;
-      const tracerInterval = setInterval(() => {
-        tracerCount++;
-        const fromLeft = Math.random() > 0.5;
-        tracers.push({
-          x: fromLeft ? -40 : canvas.width + 40,
-          y: Math.random() * (canvas.height * 0.72),
-          vx: fromLeft ? (40 + Math.random() * 22) : -(40 + Math.random() * 22),
-          vy: (Math.random() - 0.5) * 9,
-          life: 1.0
-        });
-        if (tracerCount >= 10) clearInterval(tracerInterval);
-      }, 125);
-
-      let frameId;
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = droplets.length - 1; i >= 0; i--) {
-          const d = droplets[i];
-          d.x += d.vx; d.y += d.vy; d.vy += 0.45; d.alpha -= 0.015;
-          if (d.alpha <= 0) { droplets.splice(i, 1); continue; }
-          ctx.fillStyle = `rgba(220, 240, 248, ${d.alpha})`;
-          ctx.beginPath(); ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2); ctx.fill();
-        }
-        for (let i = tracers.length - 1; i >= 0; i--) {
-          const tr = tracers[i];
-          const prevX = tr.x; const prevY = tr.y;
-          tr.x += tr.vx * 2.3; tr.y += tr.vy * 2.3; tr.life -= 0.055;
-          if (tr.life <= 0) { tracers.splice(i, 1); continue; }
-          ctx.strokeStyle = `rgba(255, 225, 130, ${tr.life})`;
-          ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(tr.x, tr.y); ctx.stroke();
-        }
-        frameId = requestAnimationFrame(animate);
-      }
-      animate();
-      setTimeout(() => { cancelAnimationFrame(frameId); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 2300);
-    }
-
-    function launchLanding() {
-      sessionStorage.setItem('ageVerified21', 'true');
-      document.getElementById('gate-controls').style.opacity = '0.4';
-      document.getElementById('gate-controls').style.pointerEvents = 'none';
-
-      // 1. Slam open the steel ramp + zoom into the troops charging out
-      document.getElementById('steel-ramp').classList.add('dropped');
-      document.getElementById('hist-photo').classList.add('charging');
-      playBattleSounds();
-      runVisualEffects();
-
-      // 2. Fade into Page 2 ("We Buy Militaria") after troops charge forward
-      setTimeout(() => {
-        document.getElementById('age-gate').classList.add('fade-out');
-        document.getElementById('main-site').style.display = 'block';
-        setTimeout(() => { document.getElementById('age-gate').style.display = 'none'; }, 650);
-      }, 1850);
-    }
-  </script>
+  </main>
 
 </body>
 </html>
