@@ -1,108 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Layne Militaria — Coming Soon</title>
-  <link rel="stylesheet" href="styles.css" />
   <style>
-    html, body { overflow-y: auto !important; height: auto !important; min-height: 100%; background: #0f0e0b !important; }
-    .site-content { position: relative !important; inset: auto !important; display: block !important; min-height: 100vh; padding: 28px 18px; background: radial-gradient(ellipse at 50% 25%, rgba(45, 42, 34, 0.55), rgba(14, 13, 10, 0.98) 75%), #0f0e0b !important; color: #f3ece0; font-family: "Oswald", -apple-system, BlinkMacSystemFont, sans-serif; }
-    .coming-card { max-width: 860px; margin: 0 auto; background: rgba(24, 23, 19, 0.94); border: 1px solid rgba(201, 169, 110, 0.45); border-radius: 6px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.7); text-align: center; }
-    .coming-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid rgba(201, 169, 110, 0.35); }
-    .coming-body { padding: 34px 24px; }
-    .status-badge { display: inline-block; background-color: #7d6237; color: #f3ece0; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.18em; padding: 6px 14px; border-radius: 3px; margin-bottom: 14px; text-transform: uppercase; }
-    .coming-body h1 { font-family: "Black Ops One", "Oswald", sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: #f3ece0; margin-bottom: 10px; }
-    .buying-line { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; color: #e0c38b; text-transform: uppercase; margin-bottom: 16px; }
-    .coming-body p { font-family: Georgia, serif; font-size: 1.04rem; color: #cdc1aa; max-width: 580px; margin: 0 auto 24px auto; line-height: 1.6; }
-    .btn-brass { background: linear-gradient(180deg, #e5c98e 0%, #c6a15e 54%, #9c793e 100%); color: #17140d; text-decoration: none; padding: 13px 28px; border-radius: 4px; font-family: "Oswald", sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid #f2dcad; display: inline-block; }
-    .btn-brass:hover { filter: brightness(1.06); }
-    .email-note { margin-top: 14px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.95rem; color: #b5a78e; }
-    .replay-link { background: #1d1e19; border: 1px solid rgba(201, 169, 110, 0.4); color: #e0c38b; padding: 7px 14px; border-radius: 4px; font-size: 0.82rem; cursor: pointer; margin-top: 22px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at center, #20241e 0%, #0f120e 100%);
+      color: #f0f0ec;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .card {
+      max-width: 760px;
+      width: 100%;
+      background: #1b1f19;
+      border: 2px solid #3c4436;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+    .banner-wrap {
+      width: 100%;
+      background: #141713;
+      border-bottom: 2px solid #3c4436;
+    }
+    .banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .content {
+      padding: 34px 28px 36px 28px;
+    }
+    .status-badge {
+      display: inline-block;
+      background-color: #b82921;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .buying-line {
+      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+      font-weight: 700;
+      color: #b9cfa8;
+      background: #252b22;
+      border: 1px solid #3d4737;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px auto 24px auto;
+      max-width: 640px;
+    }
+    .contact-text {
+      color: #c8ccc2;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .btn-email {
+      display: inline-block;
+      background-color: #4f6642;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 28px;
+      border-radius: 6px;
+      border: 1px solid #759463;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-email:hover {
+      background-color: #607c50;
+    }
+    .btn-email:active {
+      transform: scale(0.98);
+    }
+    .email-address {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #aeb4a6;
+    }
+    .email-address a {
+      color: #e4e8de;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div id="intro-overlay" class="intro-overlay state-closed" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
-    <div class="stage-viewport">
-      <div id="stage" class="stage">
-        <div id="camera" class="camera">
-          <img id="plate-open" class="plate plate-open" src="assets/higgins-open-scene.jpg" alt="WWII Higgins boat landing ramp open" />
-          <img id="plate-closed" class="plate plate-closed" src="assets/higgins-closed-scene.jpg" alt="WWII Higgins boat landing ramp closed" />
-          <div id="interior-shadow" class="interior-shadow" aria-hidden="true"></div>
-          <div id="sand-shadow" class="sand-shadow" aria-hidden="true"></div>
-        </div>
-        <div id="ramp-door" class="ramp-door" aria-hidden="true">
-          <img class="ramp-door-img" src="assets/ramp-door-front.jpg" alt="" />
-          <div class="ramp-door-frame"></div>
-          <div id="ramp-door-shade" class="ramp-door-shade"></div>
-          <div id="ramp-door-glint" class="ramp-door-glint"></div>
-        </div>
-        <div id="ramp-lip" class="ramp-lip" aria-hidden="true"></div>
-        <canvas id="vfx-canvas" class="vfx-canvas" width="1344" height="756"></canvas>
-      </div>
-      <div class="vignette" aria-hidden="true"></div>
-    </div>
 
-    <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Toggle sound effects" aria-pressed="true">
-      <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-      <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-      <span id="audio-toggle-label">Sound On</span>
-    </button>
-
-    <div id="age-gate" class="age-gate">
-      <div class="age-gate-card">
-        <span class="rivet rivet-tl" aria-hidden="true"></span>
-        <span class="rivet rivet-tr" aria-hidden="true"></span>
-        <span class="rivet rivet-bl" aria-hidden="true"></span>
-        <span class="rivet rivet-br" aria-hidden="true"></span>
-        <p class="age-eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>RESTRICTED ARCHIVE &amp; MILITARIA<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h1 id="age-gate-title" class="age-title">Age Verification Required</h1>
-        <p class="age-copy">You must be <strong>21 years of age or older</strong> to enter Layne Militaria.</p>
-        <div class="age-actions">
-          <button id="btn-enter" class="btn-enter" type="button">
-            <span class="btn-enter-glow" aria-hidden="true"></span>
-            <span id="enter-label" class="btn-enter-label">Enter</span>
-            <svg class="btn-enter-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </button>
-          <button id="btn-exit" class="btn-exit" type="button">Exit (Under 21)</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="denied-panel" class="denied-panel" hidden>
-      <div class="age-gate-card denied-card">
-        <span class="rivet rivet-tl" aria-hidden="true"></span>
-        <span class="rivet rivet-tr" aria-hidden="true"></span>
-        <span class="rivet rivet-bl" aria-hidden="true"></span>
-        <span class="rivet rivet-br" aria-hidden="true"></span>
-        <p class="age-eyebrow">ACCESS DENIED</p>
-        <h2 class="age-title">21+ Verification Required</h2>
-        <p class="age-copy">You must be at least 21 years old to view historical militaria and ordnance collectibles.</p>
-        <div class="age-actions">
-          <button id="btn-return" class="btn-exit btn-return" type="button">Return</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="exit-curtain" class="exit-curtain" aria-hidden="true"></div>
-  </div>
-
-  <main id="site-content" class="site-content">
-    <div class="coming-card">
+  <main class="card">
+    <div class="banner-wrap">
       <img src="banner.jpg" alt="Layne Militaria">
-      <div class="coming-body">
-        <span class="status-badge">Under Construction // Coming Soon</span>
-        <h1>Layne Militaria</h1>
-        <div class="buying-line">Buying Collections &bull; War Souvenirs &bull; Firearms &bull; Bayonets &bull; Daggers &bull; Helmets &bull; Etc.</div>
-        <p>Our full online catalog is currently under construction. In the meantime, top cash is paid for single militaria items or entire collections from WWI, WWII, Korea, and Vietnam.</p>
-        <a class="btn-brass" href="mailto:LayneMilitaria@https://gmail.com">Email LayneMilitaria@gmail.com</a>
-        <div class="email-note">Direct Email: <strong>LayneMilitaria@gmail.com</strong></div>
-        <button id="btn-replay" class="replay-link" type="button">Replay 21+ Intro Animation</button>
+    </div>
+    <div class="content">
+      <div class="status-badge">Coming Soon</div>
+      <h1>Our New Website Is Under Construction</h1>
+      <div class="buying-line">
+        Buying Collections, War Souvenirs, Firearms, Bayonets, Etc.
       </div>
+      <p class="contact-text">
+        Top cash paid for single pieces or entire estates. Reach out directly anytime:
+      </p>
+      <a class="btn-email" href="mailto:LayneMilitaria@gmail.com?subject=Layne%20Militaria%20Inquiry">
+        Email LayneMilitaria@gmail.com
+      </a>
+      <p class="email-address">
+        Direct Email: <a href="mailto:LayneMilitaria@gmail.com">LayneMilitaria@gmail.com</a>
+      </p>
     </div>
   </main>
 
-  <script src="audio.js"></script>
-  <script src="intro.js"></script>
 </body>
 </html>
