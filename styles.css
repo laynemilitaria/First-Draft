@@ -1,0 +1,633 @@
+/* ==========================================================================
+   Layne Militaria — Higgins Boat 21+ Intro Gate
+   Self-contained styling matching vintage WWII monochrome/sepia photography
+   ========================================================================== */
+
+:root {
+  --stage-w: 1344;
+  --stage-h: 756;
+
+  /* Vintage sepia / gunmetal / weathered brass palette */
+  --ink: #f3ece0;
+  --ink-muted: #cdc1aa;
+  --brass: #c9a96e;
+  --brass-bright: #e0c38b;
+  --brass-dark: #7d6237;
+  --olive-dark: #1d1e19;
+  --panel-bg: rgba(24, 23, 19, 0.84);
+  --panel-border: rgba(201, 169, 110, 0.48);
+  --danger-muted: #b5a78e;
+  --sepia-black: #0f0e0b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--sepia-black);
+  color: var(--ink);
+  font-family: "Oswald", "Impact", sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Viewport Intro Overlay
+   -------------------------------------------------------------------------- */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: var(--sepia-black);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #171511;
+}
+
+/* Exact 1344x756 coordinate box; JS applies cover scaling & pan */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1344px;
+  height: 756px;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 42%;
+  will-change: transform;
+}
+
+/* Subtle breathing / ocean swell while waiting on the 21+ gate */
+.intro-overlay.state-closed .camera {
+  animation: boat-swell 7.2s ease-in-out infinite;
+}
+
+@keyframes boat-swell {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1.015);
+  }
+  33% {
+    transform: translate3d(0.8px, -1.6px, 0) rotate(0.08deg) scale(1.018);
+  }
+  67% {
+    transform: translate3d(-0.9px, 1.1px, 0) rotate(-0.07deg) scale(1.016);
+  }
+}
+
+/* Photo plates */
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 1344px;
+  height: 756px;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.plate-open {
+  z-index: 1;
+}
+
+/* Closed plate sits on top initially; JS updates clip-path polygons cleanly during drop */
+.plate-closed {
+  z-index: 2;
+  will-change: clip-path, opacity;
+}
+
+/* Dark interior shadow peeking behind the opening ramp mouth */
+.interior-shadow {
+  position: absolute;
+  left: 340px;
+  top: 152px;
+  width: 552px;
+  height: 278px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 8, 6, 0.72) 0%,
+    rgba(8, 8, 6, 0.45) 45%,
+    rgba(8, 8, 6, 0.0) 100%
+  );
+  mix-blend-mode: multiply;
+  will-change: opacity, clip-path;
+}
+
+/* Soft cast shadow rendered on Canvas VFX (keep div hidden/unused) */
+.sand-shadow {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D-Homography Projected Steel Bow Ramp Door ("LAYNE MILITARIA")
+   Exact source rectangle is 520 x 280; JS applies matrix3d() to map its
+   4 corners pixel-accurately onto the Higgins boat frame & downward swing!
+   -------------------------------------------------------------------------- */
+
+.ramp-door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 280px;
+  z-index: 6;
+  transform-origin: 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: #2b2924;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.ramp-door-img {
+  position: absolute;
+  left: -13%;
+  top: -15%;
+  width: 126%;
+  height: auto;
+  display: block;
+  user-select: none;
+  /* Tuned to blend seamlessly with the warm sepia-monochrome 1944 Higgins boat plate */
+  filter: grayscale(100%) sepia(24%) contrast(1.07) brightness(0.69);
+}
+
+/* Subtle dark outer bevel & riveted frame shadows so the panel nests INTO the hull lip */
+.ramp-door-frame {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 8px 14px rgba(10, 9, 7, 0.72),
+    inset 0 -10px 16px rgba(8, 8, 6, 0.78),
+    inset 10px 0 14px rgba(10, 9, 7, 0.55),
+    inset -10px 0 14px rgba(10, 9, 7, 0.62);
+  border-top: 2px solid rgba(155, 146, 126, 0.35);
+  border-bottom: 3px solid rgba(20, 19, 15, 0.92);
+}
+
+/* Dynamic face shading controlled per animation frame */
+.ramp-door-shade {
+  position: absolute;
+  inset: 0;
+  background: #0d0c09;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Sun glint sweeping the outer steel face as it falls past ~30-65 deg */
+.ramp-door-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 236, 214, 0.36) 0%,
+    rgba(244, 236, 214, 0.08) 28%,
+    rgba(244, 236, 214, 0) 68%
+  );
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+
+/* Subtle steel top lip bevel (gives the door real 3D slab thickness during rotation) */
+.ramp-lip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 12px;
+  z-index: 7;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    #6a6457 0%,
+    #3d3930 48%,
+    #1c1a16 100%
+  );
+  border-top: 1px solid rgba(212, 202, 178, 0.34);
+  border-bottom: 1px solid rgba(10, 9, 7, 0.9);
+  will-change: transform, opacity;
+}
+
+/* Full-stage VFX Canvas */
+.vfx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1344px;
+  height: 756px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Cinema vignette framing */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(12, 11, 8, 0.36) 80%,
+    rgba(8, 7, 5, 0.72) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Subtle Sound On / Off Toggle (top-right corner)
+   -------------------------------------------------------------------------- */
+
+.audio-toggle {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  background: rgba(20, 19, 15, 0.78);
+  border: 1px solid rgba(201, 169, 110, 0.42);
+  color: var(--brass-bright);
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.audio-toggle:hover {
+  background: rgba(34, 31, 24, 0.92);
+  border-color: var(--brass-bright);
+}
+
+.audio-toggle:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 2px;
+}
+
+.audio-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.audio-icon-off {
+  display: none;
+}
+
+.audio-toggle.is-muted {
+  color: var(--ink-muted);
+  border-color: rgba(205, 193, 170, 0.28);
+}
+
+.audio-toggle.is-muted .audio-icon-on {
+  display: none;
+}
+
+.audio-toggle.is-muted .audio-icon-off {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   21+ Age Gate Overlay (anchored cleanly on the lower beach band)
+   -------------------------------------------------------------------------- */
+
+.age-gate,
+.denied-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 4.6vh, 48px);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.32, 0, 0.25, 1);
+}
+
+.age-gate.is-leaving {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  pointer-events: none;
+}
+
+.denied-panel {
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  background: rgba(11, 10, 8, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.denied-panel[hidden] {
+  display: none;
+}
+
+.age-gate-card {
+  position: relative;
+  width: min(560px, 94vw);
+  padding: 18px 28px 20px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(29, 27, 22, 0.90) 0%,
+    rgba(18, 17, 13, 0.93) 100%
+  );
+  border: 1px solid var(--panel-border);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.65),
+    0 2px 0 rgba(255, 240, 210, 0.08) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.denied-card {
+  padding: 28px 32px;
+}
+
+/* Corner plate rivets */
+.rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6bf8d, #5b4829 75%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.rivet-tl { top: 8px; left: 8px; }
+.rivet-tr { top: 8px; right: 8px; }
+.rivet-bl { bottom: 8px; left: 8px; }
+.rivet-br { bottom: 8px; right: 8px; }
+
+.age-eyebrow {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+}
+
+.eyebrow-rule {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+.age-title {
+  margin: 0 0 5px;
+  font-family: "Black Ops One", "Oswald", sans-serif;
+  font-size: clamp(1.22rem, 2.35vw, 1.56rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  color: var(--ink);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.age-copy {
+  margin: 0 0 14px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(0.86rem, 1.4vw, 0.96rem);
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.age-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.age-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-enter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 168px;
+  padding: 11px 28px;
+  font-family: "Black Ops One", "Oswald", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17140d;
+  background: linear-gradient(180deg, #e5c98e 0%, #c6a15e 54%, #9c793e 100%);
+  border: 1px solid #f2dcad;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 248, 224, 0.7),
+    inset 0 -2px 0 rgba(68, 49, 20, 0.65);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-enter:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 9px 26px rgba(0, 0, 0, 0.62),
+    0 0 18px rgba(224, 195, 139, 0.34),
+    inset 0 1px 0 rgba(255, 250, 232, 0.85);
+}
+
+.btn-enter:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+
+.btn-enter:focus-visible,
+.btn-exit:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+.btn-enter-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 252, 235, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.btn-enter:hover .btn-enter-glow {
+  transform: translateX(120%);
+}
+
+.btn-enter-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s ease;
+}
+
+.btn-enter:hover .btn-enter-arrow {
+  transform: translateX(3px);
+}
+
+.btn-exit {
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid rgba(205, 193, 170, 0.28);
+  color: var(--danger-muted);
+  font-family: "Oswald", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.btn-exit:hover {
+  color: var(--ink);
+  border-color: rgba(205, 193, 170, 0.65);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-return {
+  color: var(--brass-bright);
+  border-color: var(--panel-border);
+  padding: 10px 22px;
+}
+
+/* Exit curtain fade into your site */
+.exit-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--sepia-black);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholder Website Container (swap in your planned website here)
+   -------------------------------------------------------------------------- */
+
+.site-content {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(45, 42, 34, 0.55), rgba(14, 13, 10, 0.96) 72%),
+    var(--sepia-black);
+}
+
+.site-placeholder {
+  max-width: 560px;
+  padding: 36px 40px;
+  text-align: center;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  background: rgba(20, 19, 15, 0.86);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.placeholder-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+}
+
+.placeholder-title {
+  margin: 0 0 12px;
+  font-family: "Black Ops One", "Oswald", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.placeholder-text {
+  margin: 0 0 26px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.placeholder-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* Mobile refinements */
+@media (max-width: 600px) {
+  .age-gate-card {
+    padding: 15px 18px 16px;
+  }
+  .btn-enter {
+    min-width: 148px;
+    padding: 10px 22px;
+  }
+  .age-actions {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay.state-closed .camera {
+    animation: none;
+  }
+}
