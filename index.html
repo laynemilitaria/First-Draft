@@ -38,23 +38,26 @@
 </head>
 <body>
   <div id="intro-overlay" class="intro-overlay state-closed" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
-    <div class="stage-viewport">
+        <div class="stage-viewport">
       <div id="stage" class="stage">
         <div id="camera" class="camera">
           <img id="plate-open" class="plate plate-open" src="assets/higgins-open-scene.jpg" alt="WWII Higgins boat landing ramp open" />
           <img id="plate-closed" class="plate plate-closed" src="assets/higgins-closed-scene.jpg" alt="WWII Higgins boat landing ramp closed" />
           <div id="interior-shadow" class="interior-shadow" aria-hidden="true"></div>
           <div id="sand-shadow" class="sand-shadow" aria-hidden="true"></div>
-          <div id="ramp-door" class="ramp-door" aria-hidden="true">
-            <img class="ramp-door-img" src="assets/ramp-door-front.jpg" alt="" />
-            <div class="ramp-door-frame"></div>
-            <div id="ramp-door-shade" class="ramp-door-shade"></div>
-            <div id="ramp-door-glint" class="ramp-door-glint"></div>
-          </div>
-          <div id="ramp-lip" class="ramp-lip" aria-hidden="true"></div>
-          <canvas id="vfx-canvas" class="vfx-canvas" width="1344" height="756"></canvas>
         </div>
+        <div id="ramp-door" class="ramp-door" aria-hidden="true">
+          <img class="ramp-door-img" src="assets/ramp-door-front.jpg" alt="" />
+          <div class="ramp-door-frame"></div>
+          <div id="ramp-door-shade" class="ramp-door-shade"></div>
+          <div id="ramp-door-glint" class="ramp-door-glint"></div>
+        </div>
+        <div id="ramp-lip" class="ramp-lip" aria-hidden="true"></div>
+        <canvas id="vfx-canvas" class="vfx-canvas" width="1344" height="756"></canvas>
       </div>
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+
       <div class="vignette" aria-hidden="true"></div>
     </div>
 
